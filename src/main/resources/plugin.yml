@@ -1,5 +1,5 @@
 name: ZenciiGUI
-version: '1.0.0'
+version: '1.1.0'
 main: app.zencii.gui.ZenciiGUI
 api-version: '1.21'
 description: ZenciiEssentials ve diger pluginler icin menu paketi
@@ -13,6 +13,7 @@ commands:
   tpagui: {aliases: [tpgui], permission: zenciigui.use}
   kitgui: {permission: zenciigui.use}
   paragui: {aliases: [ecogui], permission: zenciigui.use}
+  rtpgui: {permission: zenciigui.use}
   zguireload: {permission: zenciigui.reload}
 
 permissions:

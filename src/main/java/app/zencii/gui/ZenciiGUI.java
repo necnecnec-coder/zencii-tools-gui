@@ -20,7 +20,8 @@ public final class ZenciiGUI extends JavaPlugin implements Listener {
     private static final Map<String, String> CAPTURE = Map.of(
             "/homes", "evler", "/evler", "evler",
             "/warps", "warplar", "/warp", "warplar",
-            "/tpa", "tpa", "/kit", "kitler");
+            "/tpa", "tpa", "/kit", "kitler",
+            "/rtp", "rtp", "/rastgele", "rtp");
 
     private Menus menus;
     private Provider provider;
@@ -63,6 +64,7 @@ public final class ZenciiGUI extends JavaPlugin implements Listener {
             case "tpagui" -> "tpa";
             case "kitgui" -> "kitler";
             case "paragui" -> "para";
+            case "rtpgui" -> "rtp";
             default -> "ana";
         });
         return true;

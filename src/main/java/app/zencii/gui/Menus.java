@@ -22,12 +22,14 @@ public final class Menus {
             28, 29, 30, 31, 32, 33, 34,
             37, 38, 39, 40, 41, 42, 43};
 
-    private record Entry(ItemStack item, BiConsumer<Player, Boolean> action) {}
+    record Entry(ItemStack item, BiConsumer<Player, Boolean> action) {}
 
     private final ZenciiGUI plugin;
+    private final AdminMenus extra;
 
     Menus(ZenciiGUI plugin) {
         this.plugin = plugin;
+        this.extra = new AdminMenus(plugin, this);
     }
 
     public void open(Player player, String name) {
@@ -39,16 +41,17 @@ public final class Menus {
             case "para" -> economy(player, 0);
             case "araclar" -> tools(player);
             case "admin" -> admin(player);
+            case "rtp" -> extra.rtp(player);
             default -> main(player);
         }
     }
 
-    private void show(Player player, Menu menu) {
+    void show(Player player, Menu menu) {
         player.openInventory(menu.getInventory());
         player.playSound(player.getLocation(), Sound.UI_BUTTON_CLICK, 0.5f, 1.2f);
     }
 
-    private void run(Player player, String command) {
+    void run(Player player, String command) {
         player.closeInventory();
         player.performCommand(command);
     }
@@ -70,6 +73,7 @@ public final class Menus {
                     String sub = b.getString("menu");
                     String command = b.getString("komut");
                     if (sub != null) open(player, sub);
+                    else if ("rtp".equals(command)) extra.rtp(player);
                     else if (command != null) run(player, command);
                 });
             }
@@ -78,7 +82,7 @@ public final class Menus {
         show(player, menu);
     }
 
-    private void paged(Player player, String title, List<Entry> entries, int page,
+    void paged(Player player, String title, List<Entry> entries, int page,
                        java.util.function.IntConsumer reopen, java.util.function.Consumer<Menu> extra) {
         int pages = Math.max(1, (entries.size() + SLOTS.length - 1) / SLOTS.length);
         int current = Math.max(0, Math.min(page, pages - 1));
@@ -222,7 +226,13 @@ public final class Menus {
             main(player);
             return;
         }
-        Menu menu = new Menu("<red><bold>Yonetici", 4);
+        Menu menu = new Menu("<red><bold>Yonetici", 6);
+        menu.set(38, Menu.item(Material.COMPARATOR, "<gold><bold>Sunucu Ayarlari", "<gray>RTP, sinir, sureler"),
+                c -> extra.settings(player));
+        menu.set(40, Menu.item(Material.SPYGLASS, "<aqua><bold>Istatistikler", "<gray>TPS, RAM, dunyalar"),
+                c -> extra.stats(player));
+        menu.set(42, Menu.item(Material.PLAYER_HEAD, "<yellow><bold>Oyuncular", "<gray>Envanter, bilgi, islemler"),
+                c -> extra.players(player, 0));
         button(menu, player, 10, Material.GRASS_BLOCK, "<green>Hayatta kalma", "gm 0");
         button(menu, player, 11, Material.DIAMOND_BLOCK, "<aqua>Yaratici", "gm 1");
         button(menu, player, 12, Material.ENDER_EYE, "<gray>Izleyici", "gm 3");
@@ -233,7 +243,7 @@ public final class Menus {
         button(menu, player, 21, Material.GOLDEN_APPLE, "<gold>Olumsuzluk", "god");
         button(menu, player, 23, Material.COOKED_BEEF, "<red>Iyiles", "heal");
         button(menu, player, 24, Material.RED_BED, "<yellow>Spawn ayarla", "setspawn");
-        back(menu, player, 31);
+        back(menu, player, 49);
         show(player, menu);
     }
 }

@@ -8,7 +8,8 @@ Purpur 1.21.11 icin menu paketi. ZenciiEssentials veya EssentialsX ile calisir.
 
 ## Komutlar
 - `/menu` (veya egilip F) - ana menu
-- `/evgui`, `/warpgui`, `/tpagui`, `/kitgui`, `/paragui`
+- `/evgui`, `/warpgui`, `/tpagui`, `/kitgui`, `/paragui`, `/rtpgui` (veya `/rtp`)
+- `/menu` > Yonetici: sunucu ayarlari, istatistikler, oyuncu yonetimi
 - `/homes`, `/warps`, `/tpa`, `/kit` argumansiz yazilinca da menu acilir
 - `/zguireload`
 
