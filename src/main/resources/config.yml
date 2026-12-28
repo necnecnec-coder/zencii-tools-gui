@@ -1,0 +1,30 @@
+# ZenciiGUI - degisiklikten sonra: /zguireload
+
+# Egilirken F tusu (el degistirme) menuyu acar
+kisayol-egil-f: true
+# /homes /warps /tpa /kit (argumansiz) yazilinca menu acilir
+komutlari-yakala: true
+
+ana-menu:
+  baslik: "<gradient:#ffb300:#ff5e00><bold>Zencii Menu</bold></gradient>"
+  satir: 6
+  # komut: oyuncu adina calisir (her pluginin komutu yazilabilir)
+  # menu: evler | warplar | tpa | kitler | para | araclar | admin
+  butonlar:
+    spawn: {slot: 10, esya: NETHER_STAR, isim: "<yellow><bold>Spawn", aciklama: ["<gray>Spawn'a isinlan"], komut: "spawn"}
+    evler: {slot: 12, esya: RED_BED, isim: "<red><bold>Evlerim", aciklama: ["<gray>Evlerini yonet"], menu: evler}
+    warplar: {slot: 14, esya: ENDER_EYE, isim: "<aqua><bold>Warplar", aciklama: ["<gray>Warp noktalari"], menu: warplar}
+    tpa: {slot: 16, esya: ENDER_PEARL, isim: "<light_purple><bold>Isinlanma Istegi", aciklama: ["<gray>Oyunculara TPA gonder"], menu: tpa}
+    rtp: {slot: 20, esya: GRASS_BLOCK, isim: "<green><bold>Rastgele Isinlan", aciklama: ["<gray>Yeni yerler kesfet"], komut: "rtp"}
+    back: {slot: 22, esya: RECOVERY_COMPASS, isim: "<gold><bold>Geri Don", aciklama: ["<gray>Onceki konumuna don"], komut: "back"}
+    kitler: {slot: 24, esya: CHEST, isim: "<gold><bold>Kitler", aciklama: ["<gray>Kitlerini al"], menu: kitler}
+    para: {slot: 30, esya: EMERALD, isim: "<green><bold>Ekonomi", aciklama: ["<gray>Bakiye, para gonder"], menu: para}
+    araclar: {slot: 32, esya: CRAFTING_TABLE, isim: "<white><bold>Araclar", aciklama: ["<gray>Craft, ender sandigi, cop"], menu: araclar}
+    kurallar: {slot: 38, esya: WRITABLE_BOOK, isim: "<yellow><bold>Kurallar", aciklama: ["<gray>Sunucu kurallari"], komut: "kurallar"}
+    site: {slot: 40, esya: COMPASS, isim: "<aqua><bold>Sitemiz", aciklama: ["<gray>zencii.vercel.app"], komut: "site"}
+    admin: {slot: 42, esya: COMMAND_BLOCK, isim: "<red><bold>Yonetici", aciklama: ["<gray>Yetkili araclari"], menu: admin, izin: zenciigui.admin}
+    # Baska plugin ornegi:
+    # market: {slot: 34, esya: GOLD_INGOT, isim: "<gold>Market", aciklama: ["<gray>Marketi ac"], komut: "shop"}
+
+# Ekonomi menusundeki hazir miktarlar
+para-miktarlari: [100, 500, 1000, 5000, 10000]

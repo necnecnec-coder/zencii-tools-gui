@@ -1,0 +1,21 @@
+name: ZenciiGUI
+version: '1.0.0'
+main: app.zencii.gui.ZenciiGUI
+api-version: '1.21'
+description: ZenciiEssentials ve diger pluginler icin menu paketi
+website: https://zencii.vercel.app
+softdepend: [ZenciiEssentials, Essentials]
+
+commands:
+  zgui: {aliases: [menu, gui], permission: zenciigui.use}
+  evgui: {aliases: [homegui], permission: zenciigui.use}
+  warpgui: {permission: zenciigui.use}
+  tpagui: {aliases: [tpgui], permission: zenciigui.use}
+  kitgui: {permission: zenciigui.use}
+  paragui: {aliases: [ecogui], permission: zenciigui.use}
+  zguireload: {permission: zenciigui.reload}
+
+permissions:
+  zenciigui.use: {default: true}
+  zenciigui.admin: {default: op}
+  zenciigui.reload: {default: op}
